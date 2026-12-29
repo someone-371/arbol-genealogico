@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Árbol genealógico e historia familiar">
+  <title>Nuestra historia familiar</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+<header>
+  <div class="eyebrow">Nuestras raíces · Nuestra historia</div>
+  <h1 id="page-title">Nuestra historia familiar</h1>
+  <p id="page-subtitle">Un recorrido por nuestras raíces</p>
+  <button id="login-button" class="login-button">Entrar como administradora</button>
+  <div id="admin-status" class="admin-status" hidden></div>
+</header>
+<nav class="toolbar" aria-label="Herramientas del árbol">
+  <input id="search" type="search" placeholder="Buscar a una persona…" aria-label="Buscar a una persona">
+  <button id="zoom-out" aria-label="Alejar">−</button><button id="zoom-in" aria-label="Acercar">+</button>
+  <button id="reset-view">Restablecer vista</button>
+</nav>
+<main>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <div class="tree-shell">
+    <div class="tree-hint"><span>Selecciona una tarjeta para abrir su ficha.</span><span>Desplaza para moverte · Rueda del ratón para zoom</span></div>
+    <div id="tree-viewport"><svg id="tree-svg" role="img" aria-label="Árbol genealógico interactivo"></svg></div>
+  </div>
+  <section class="content">
+    <article class="panel"><div class="eyebrow">El archivo familiar</div><h2>Un lugar para nuestras historias</h2><p>Este árbol reúne nombres, vínculos y recuerdos de distintas generaciones. Cada ficha puede guardar pequeños fragmentos de nuestra historia.</p><p>Los datos se irán completando poco a poco, con la ayuda de quienes forman parte de la familia.</p></article>
+    <aside class="panel"><div class="eyebrow">Recuerdos y aportaciones</div><h2>¿Quieres agregar algo nuevo?</h2><p>Si conoces una historia, una fecha, un apodo o un detalle que debería formar parte de este árbol, rellena el formulario. Tu aportación se añadirá cuando se pueda, después de revisarla.</p><a id="form-link" class="button primary" href="https://forms.google.com/" target="_blank" rel="noopener">Abrir formulario</a></aside>
+  </section>
+</main>
+<footer>Un archivo familiar en construcción · Hecho para conservar nuestras historias</footer>
+<div class="modal-backdrop" id="profile-modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title"><button class="close" id="close-profile" aria-label="Cerrar">✕</button><div id="profile-content"></div></div></div>
+<div class="modal-backdrop" id="admin-modal" aria-hidden="true"><div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title"><button class="close" id="close-admin" aria-label="Cerrar">✕</button><div id="admin-content"></div></div></div>
+<script type="module" src="./js/app.js"></script>
+</body></html>

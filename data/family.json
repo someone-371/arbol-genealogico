@@ -1,0 +1,16 @@
+{
+  "meta": {"title":"Nuestra historia familiar","subtitle":"Un recorrido por nuestras raíces","formUrl":"https://forms.google.com/"},
+  "generations": [
+    {"id":"g1","label":"Primera generación","description":"Generación de ejemplo"},
+    {"id":"g2","label":"Segunda generación","description":"Generación de ejemplo"},
+    {"id":"g3","label":"Tercera generación","description":"Generación de ejemplo"}
+  ],
+  "people": [
+    {"id":"p1","generation":"g1","name":"Elena García","birth":"1938","death":"2012","place":"Málaga","occupation":"Maestra","bio":"Una de las raíces de esta rama familiar. Aquí puedes añadir su historia.","notes":"Le encantaba cuidar el jardín.","anecdotes":["Siempre tenía flores frescas en casa."],"parents":[],"partners":["p2"],"children":["p3","p4"]},
+    {"id":"p2","generation":"g1","name":"Antonio Ruiz","birth":"1935","death":"2008","place":"Málaga","occupation":"Carpintero","bio":"Añade aquí una pequeña biografía.","notes":"","anecdotes":[],"parents":[],"partners":["p1"],"children":["p3","p4"]},
+    {"id":"p3","generation":"g2","name":"Carmen Ruiz García","birth":"1962","death":"","place":"Fuengirola","occupation":"","bio":"Hija de Elena y Antonio.","notes":"","anecdotes":["De pequeña pasaba los veranos en el pueblo."],"parents":["p1","p2"],"partners":["p5"],"children":["p6"]},
+    {"id":"p4","generation":"g2","name":"Miguel Ruiz García","birth":"1965","death":"","place":"Málaga","occupation":"","bio":"Hijo de Elena y Antonio.","notes":"","anecdotes":[],"parents":["p1","p2"],"partners":[],"children":[]},
+    {"id":"p5","generation":"g2","name":"Javier López","birth":"1960","death":"","place":"","occupation":"","bio":"Pareja de Carmen.","notes":"","anecdotes":[],"parents":[],"partners":["p3"],"children":["p6"]},
+    {"id":"p6","generation":"g3","name":"Lucía López Ruiz","birth":"1990","death":"","place":"Málaga","occupation":"","bio":"Hija de Carmen y Javier.","notes":"","anecdotes":[],"parents":["p3","p5"],"partners":[],"children":[]}
+  ]
+}

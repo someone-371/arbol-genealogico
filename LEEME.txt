@@ -1,0 +1,93 @@
+ÁRBOL FAMILIAR · INSTALACIÓN Y PUBLICACIÓN
+==========================================
+
+Esta versión utiliza GitHub Pages para publicar la web, Firebase Authentication para el acceso con Google y Cloud Firestore para guardar el árbol en internet.
+
+IMPORTANTE SOBRE LA PRIVACIDAD
+------------------------------
+El árbol está configurado para que cualquiera que visite la web pueda leer los documentos de Firestore. El enlace no funciona como contraseña: los datos públicos pueden ser consultados por otras personas que conozcan el proyecto. No incluyas direcciones particulares, teléfonos, documentos, datos médicos ni información sensible. Antes de publicar datos de personas vivas, asegúrate de contar con su consentimiento.
+
+LO QUE YA ESTÁ PREPARADO
+------------------------
+- La configuración del proyecto Firebase ya está incluida en js/app.js.
+- Inicio de sesión con Google.
+- Lectura pública del árbol.
+- Panel de administración para personas, generaciones y datos de la página.
+- Guardado de cambios directamente en Firestore.
+- Importación de los seis registros de ejemplo o de un archivo JSON.
+- Reglas de Firestore para que solo el UID autorizado pueda escribir.
+
+PASOS PARA PUBLICAR
+-------------------
+
+1. SUBIR LOS ARCHIVOS A GITHUB
+   - Entra en tu repositorio de GitHub.
+   - Sube el contenido de esta carpeta, no la carpeta contenedora completa si quieres que index.html quede en la raíz.
+   - Debes ver index.html, y las carpetas css, js, data y este archivo LEEME.txt en el nivel principal.
+   - No hace falta subir la antigua carpeta admin: la administración ahora está integrada en la página principal.
+
+2. ACTIVAR GITHUB PAGES
+   - En el repositorio, abre Settings.
+   - En el menú lateral, entra en Pages.
+   - En Build and deployment, selecciona Deploy from a branch.
+   - Elige la rama main y la carpeta /(root). Guarda.
+   - Espera a que GitHub muestre la dirección de la web. Será parecida a https://TUUSUARIO.github.io/NOMBRE-DEL-REPOSITORIO/.
+
+3. AUTORIZAR EL DOMINIO EN FIREBASE
+   - En Firebase Console, abre el proyecto familia-ef121.
+   - Ve a Authentication > Settings > Authorized domains.
+   - Añade el dominio que aparece entre https:// y la primera barra de la dirección de GitHub Pages. Por ejemplo, si la web es https://ejemplo.github.io/arbol/, añade solamente ejemplo.github.io.
+   - Comprueba que localhost también está autorizado si vas a probar la web en local.
+
+4. PUBLICAR LAS REGLAS INICIALES DE FIRESTORE
+   - En Firebase Console, abre Firestore Database > Rules.
+   - Sustituye el contenido por el del archivo firestore.rules.
+   - De momento deja PEGA_AQUI_TU_UID_DE_GOOGLE exactamente como está.
+   - Pulsa Publish.
+   - Estas reglas permiten consultar el árbol, pero todavía no permiten escribir a ninguna cuenta. Es intencionado mientras obtenemos tu UID.
+
+5. OBTENER TU UID DE GOOGLE
+   - Abre la dirección pública de tu web.
+   - Pulsa Entrar como administradora e inicia sesión con la cuenta Google que elegiste para administrar el árbol.
+   - Cuando se abra la sesión, pulsa Abrir administración.
+   - En el recuadro de aviso aparecerá un identificador largo llamado UID.
+   - Cópialo. Es un código de usuario, no tu contraseña.
+
+6. DAR PERMISO DE EDICIÓN SOLO A TU CUENTA
+   - Vuelve a Firebase Console > Firestore Database > Rules.
+   - Busca PEGA_AQUI_TU_UID_DE_GOOGLE dentro de las comillas.
+   - Sustituye solo ese texto por el UID que acabas de copiar. Conserva las comillas.
+   - Pulsa Publish.
+   - A partir de ese momento, ese UID será el único que podrá crear, modificar o borrar personas, generaciones y ajustes. Los visitantes seguirán pudiendo consultar el árbol sin iniciar sesión.
+
+7. CARGAR LOS DATOS INICIALES
+   - Recarga la web después de publicar las reglas.
+   - Inicia sesión y abre la administración.
+   - En la pestaña Personas, pulsa Cargar los 6 ejemplos iniciales.
+   - Confirma. Los ejemplos se guardarán en Firestore y aparecerán en el árbol público.
+   - Son datos demostrativos que puedes editar o borrar. No representan datos familiares verificados.
+
+8. CONFIGURAR EL FORMULARIO
+   - Crea tu Google Form.
+   - Copia el enlace para responder al formulario.
+   - En la administración, abre Datos de la web, pega el enlace en el campo Google Forms y guarda.
+
+USO NORMAL
+----------
+- Cualquier visitante puede abrir la web y consultar el árbol sin iniciar sesión.
+- Para editar, pulsa Entrar como administradora e inicia sesión con la cuenta autorizada.
+- Dentro de Administración familiar puedes añadir, editar y eliminar personas; asignar padres, parejas e hijos; gestionar generaciones y cambiar el título, subtítulo y enlace del formulario.
+- Los cambios se guardan en Firestore y quedan disponibles para todos los visitantes.
+- Para seleccionar varias relaciones en los campos desplegables, mantén pulsada la tecla Ctrl mientras haces clic (en Mac, Cmd).
+- Las respuestas de Google Forms no se incorporan automáticamente. Debes revisarlas y añadir los cambios manualmente desde el panel.
+
+SI ALGO NO FUNCIONA
+-------------------
+- Error de dominio al iniciar sesión: revisa Authentication > Settings > Authorized domains.
+- Puedes iniciar sesión pero no guardar: comprueba que copiaste el UID completo en firestore.rules y pulsaste Publish.
+- La web no carga: comprueba que index.html está en la raíz del repositorio y que GitHub Pages está publicado desde main / (root).
+- Los cambios no aparecen: recarga la página. Si hay un error de permisos, revisa las reglas de Firestore.
+
+NOTA TÉCNICA
+------------
+La clave apiKey incluida en la configuración web de Firebase identifica la aplicación web y no es una clave privada de administrador. La seguridad real la aplican las reglas de Firestore. No añadas nunca claves de cuentas de servicio ni archivos de credenciales privadas al repositorio.
